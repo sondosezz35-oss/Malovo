@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مالوفو | Malovo</title>
-<meta name="claude:search" content="Bilingual Arabic and English store website for Malovo, selling original hair and skin devices: curlers, straighteners, hair dryers, hot brushes, hair removal and skincare devices. Visitors switch language, filter the product catalog by category and order each item through WhatsApp or the Facebook page. Cream, deep green and gold design with the Malovo script logo.">
+<meta name="claude:search" content="Bilingual Arabic and English store website for Malovo, selling original hair and skin devices: curlers, straighteners, hair dryers, hot brushes, hair removal and skincare devices. Visitors switch language, filter the product catalog by category, fill in an order or question form, and reach the store on WhatsApp, Facebook or Instagram. Cream, deep green and gold design with the Malovo script logo.">
 <meta name="description" content="مالوفو - أجهزة الشعر والبشرة الأصلية بمكان واحد. Malovo - original hair and skin devices in one place. كفالة سنة وتوصيل لكل المملكة.">
 <meta property="og:title" content="Malovo | مالوفو">
 <meta property="og:description" content="أجهزة شعرك الأصلية بمكان واحد · Original hair devices · واتساب 0792119126">
@@ -122,6 +122,13 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
 .cat ul{margin:0;padding-inline-start:18px;color:var(--soft);font-size:15px;flex:1}
 .note{font-size:14px;color:var(--soft);margin-top:18px}
 @media(max-width:520px){header .btn{display:none}}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);display:grid;gap:16px;max-width:900px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px Tajawal,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:48px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+button.btn{font:700 16px Tajawal,sans-serif;cursor:pointer}
+.fout{margin:0;font-weight:700}
 </style>
 </head>
 <body>
@@ -134,6 +141,7 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
       <a href="#why" data-t="navWhy"></a>
       <a href="#order" data-t="navOrder"></a>
       <a href="#faq" data-t="navFaq"></a>
+      <a href="#form" data-t="navForm"></a>
       <a href="#contact" data-t="navContact"></a>
     </nav>
     <div class="tools">
@@ -239,6 +247,31 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
   </div>
 </section>
 
+<section id="form" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><h2 data-t="frmTitle"></h2><p data-t="frmLead"></p></div></div>
+    <form id="frm" name="malovo-orders" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="malovo-orders">
+      <p hidden><label>Bot <input name="bot-field"></label></p>
+      <div class="row2">
+        <label><span data-t="fType"></span>
+          <select name="type" id="fType"><option value="order" data-t="tOrder"></option><option value="inquiry" data-t="tInq"></option></select></label>
+        <label><span data-t="fProduct"></span><select name="product" id="fProduct"></select></label>
+        <label><span data-t="fName"></span><input name="name" required autocomplete="name"></label>
+        <label><span data-t="fPhone"></span><input name="phone" type="tel" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07XXXXXXXX"></label>
+        <label><span data-t="fCity"></span><input name="city" autocomplete="address-level2"></label>
+        <label><span data-t="fQty"></span><input name="quantity" type="number" min="1" value="1"></label>
+      </div>
+      <label><span data-t="fMsg"></span><textarea name="message" rows="4"></textarea></label>
+      <div class="ctas">
+        <button class="btn solid" type="submit" data-t="fSend"></button>
+        <button class="btn ghost" type="button" id="fWa" data-t="fWa"></button>
+      </div>
+      <p id="fOut" role="status" class="fout"></p>
+    </form>
+  </div>
+</section>
+
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
@@ -253,6 +286,10 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
       <a href="https://www.facebook.com/Malovoo" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12Z"/></svg>
         <span><small data-t="fb"></small><strong>facebook.com/Malovoo</strong></span>
+      </a>
+      <a href="https://www.instagram.com/malovo_/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#d62976"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4Zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8Zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg>
+        <span><small data-t="ig"></small><strong>@malovo_</strong></span>
       </a>
     </div>
   </div>
@@ -278,6 +315,11 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
 
   const T = {
     ar: {
+      ig:'إنستغرام', navForm:'نموذج الطلب',
+      frmTitle:'اطلبي أو استفسري من هون', frmLead:'عبّي النموذج وبنتواصل معك بأقرب وقت على رقمك.',
+      fType:'نوع الطلب', tOrder:'طلب شراء', tInq:'استفسار', fProduct:'المنتج', fName:'الاسم', fPhone:'رقم الهاتف', fCity:'المدينة / المنطقة', fQty:'الكمية', fMsg:'ملاحظات أو سؤالك',
+      fSend:'إرسال', fWa:'أرسلي عبر واتساب بدلاً من ذلك', fOk:'وصلنا طلبك، شكراً! بنتواصل معك قريباً.', fErr:'ما قدرنا نرسل النموذج. جربي زر واتساب.', fAny:'غير محدد',
+      waForm:'طلب جديد من الموقع',
       navProducts:'المنتجات', navWhy:'ليش مالوفو', navOrder:'طريقة الطلب', navFaq:'أسئلة شائعة', navContact:'تواصلي معنا',
       orderNow:'اطلبي الآن', orderWa:'اطلبي عبر واتساب', browse:'تصفحي المنتجات',
       heroTitle:'أجهزة شعرك وبشرتك الأصلية بمكان واحد',
@@ -306,6 +348,11 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
       ]
     },
     en: {
+      ig:'Instagram', navForm:'Order form',
+      frmTitle:'Order or ask us here', frmLead:'Fill in the form and we will contact you on your number soon.',
+      fType:'Request type', tOrder:'Order', tInq:'Question', fProduct:'Product', fName:'Name', fPhone:'Phone number', fCity:'City / area', fQty:'Quantity', fMsg:'Notes or your question',
+      fSend:'Send', fWa:'Send on WhatsApp instead', fOk:'We got your request, thank you! We will be in touch soon.', fErr:'The form could not be sent. Please use the WhatsApp button.', fAny:'Not sure yet',
+      waForm:'New request from the website',
       navProducts:'Products', navWhy:'Why Malovo', navOrder:'How to order', navFaq:'FAQ', navContact:'Contact',
       orderNow:'Order now', orderWa:'Order on WhatsApp', browse:'Browse products',
       heroTitle:'Original hair and skin devices in one place',
@@ -442,6 +489,9 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
     document.getElementById('lang').textContent = lang === 'ar' ? 'English' : 'عربي';
     document.title = lang === 'ar' ? 'مالوفو | Malovo' : 'Malovo | مالوفو';
     renderProducts();
+    const sel = document.getElementById('fProduct'), cur = sel.selectedIndex;
+    sel.innerHTML = `<option value="">${esc(t.fAny)}</option>` + P.map(p => `<option value="${esc(p.en)}">${esc(p[lang])}</option>`).join('');
+    sel.selectedIndex = Math.max(0, cur);
   }
 
   document.getElementById('lang').addEventListener('click', () => {
@@ -454,6 +504,22 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
     if (!b) return;
     filter = b.dataset.f;
     renderProducts();
+  });
+  const frm = document.getElementById('frm'), out = document.getElementById('fOut');
+  const waText = () => {
+    const t = T[lang], d = new FormData(frm), sel = document.getElementById('fProduct'), ty = document.getElementById('fType');
+    return [t.waForm, `${t.fType}: ${ty.options[ty.selectedIndex].text}`, `${t.fProduct}: ${sel.options[sel.selectedIndex].text}`,
+      `${t.fQty}: ${d.get('quantity')}`, `${t.fName}: ${d.get('name')}`, `${t.fPhone}: ${d.get('phone')}`, `${t.fCity}: ${d.get('city')}`, `${t.fMsg}: ${d.get('message')}`].join('\n');
+  };
+  document.getElementById('fWa').addEventListener('click', () => { location.href = wa(waText()); });
+  frm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = T[lang];
+    try {
+      const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(frm)).toString()});
+      if (!r.ok) throw new Error(r.status);
+      out.textContent = t.fOk; out.style.color = 'var(--ink)'; frm.reset();
+    } catch (err) { out.textContent = t.fErr; out.style.color = '#b3261e'; }
   });
   document.getElementById('yr').textContent = new Date().getFullYear();
   render();
