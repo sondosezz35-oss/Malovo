@@ -118,6 +118,10 @@ footer b{font:400 30px/1 "Great Vibes",cursive;color:#f6eee6}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Tajawal,sans-serif;cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#f6eee6}
+.cat .ic.ph{height:auto;aspect-ratio:1;overflow:hidden;background:#1e1820}
+.cat .ic.ph.lt{background:#fff}
+.cat .ic.ph img{width:100%;height:100%;object-fit:cover}
+.cat .ic.ph.lt img{object-fit:contain}
 .cat .tag{font-size:13px;font-weight:700;color:var(--gold)}
 .cat ul{margin:0;padding-inline-start:18px;color:var(--soft);font-size:15px;flex:1}
 .note{font-size:14px;color:var(--soft);margin-top:18px}
@@ -392,7 +396,7 @@ button.btn{font:700 16px Tajawal,sans-serif;cursor:pointer}
   };
 
   const CATS = [
-    {id:'curl', ar:'كيرلي', en:'Curlers'},
+    {id:'curl', ar:'كيرلي وتصفيف', en:'Curlers and stylers'},
     {id:'straight', ar:'ستريتر', en:'Straighteners'},
     {id:'dryer', ar:'سشوار', en:'Hair dryers'},
     {id:'brush', ar:'فرش حرارية', en:'Hot brushes'},
@@ -402,12 +406,16 @@ button.btn{font:700 16px Tajawal,sans-serif;cursor:pointer}
 
   // Product list: edit names and features here to match current stock.
   const P = [
+    {c:'curl', img:'img/hair-braider.jpg', ar:'جهاز تضفير الشعر التلقائي', en:'Automatic hair braider',
+     far:['ضفاير وتويست بثواني','بيلف الخصلتين لحاله باتجاهين','سهل حتى للمبتدئات'], fen:['Twists and braids in seconds','Twists two strands for you, both directions','Easy even for beginners']},
+    {c:'straight', img:'img/steam-straightener.jpg', ar:'ستريتر بالبخار مع مشط', en:'Steam straightener with comb',
+     far:['بخار من خزان 30 مل بيحمي الشعر','شاشة LCD وحرارة لحد 230 درجة','مشط حماية ومشط تنعيم','سلك بيلف 360 درجة'], fen:['Steam from a 30 ml tank protects hair','LCD screen, up to 230°C','Protective and straightening combs','360° swivel cord']},
+    {c:'curl', img:'img/auto-curler.jpg', ar:'كيرلي أوتوماتيك دوّار', en:'Automatic rotating curler', light:true,
+     far:['أسطوانة سيراميك بدون هيشان','لف يمين ويسار بكبسة زر','3 درجات حرارة لحد 220 درجة و3 مؤقتات','حماية من الحرق وإطفاء تلقائي'], fen:['Frizz-free ceramic barrel','Curls left or right at a tap','3 heat settings up to 220°C and 3 timers','Burn guards and auto shut-off']},
     {c:'curl', ar:'كيرلي سيراميك 25 ملم', en:'Ceramic curling iron 25 mm',
      far:['حرارة لحد 210 درجة','تسخين سريع خلال 60 ثانية','لكيرلي ناعم ومتوسط'], fen:['Up to 210°C','Heats up in 60 seconds','For soft and medium curls']},
     {c:'curl', ar:'كيرلي 32 ملم للتمويج الكبير', en:'Curling iron 32 mm for big waves',
      far:['طبقة سيراميك تحمي الشعر','تحكم بالحرارة','إطفاء تلقائي'], fen:['Hair-friendly ceramic coating','Adjustable heat','Auto shut-off']},
-    {c:'curl', ar:'كيرلي أوتوماتيك دوّار', en:'Automatic rotating curler',
-     far:['بلف الخصلة لحاله','اتجاهين للف','مناسب للمبتدئات'], fen:['Wraps the strand for you','Two curl directions','Easy for beginners']},
     {c:'curl', ar:'مموّج ثلاثي (ويفر)', en:'Triple-barrel waver',
      far:['ويفي طبيعي بدقائق','ثلاث أسطوانات سيراميك','حرارة لحد 200 درجة'], fen:['Beach waves in minutes','Three ceramic barrels','Up to 200°C']},
 
@@ -470,7 +478,7 @@ button.btn{font:700 16px Tajawal,sans-serif;cursor:pointer}
     document.getElementById('grid').innerHTML = P.filter(p => filter === 'all' || p.c === filter).map(p => {
       const cat = CATS.find(c => c.id === p.c);
       return `<article class="cat">
-        <div class="ic">${ICON[p.c]}</div>
+        <div class="ic${p.img ? ' ph' + (p.light ? ' lt' : '') : ''}">${p.img ? `<img src="${p.img}" alt="${esc(p[lang])}" loading="lazy" width="1600" height="1600">` : ICON[p.c]}</div>
         <span class="tag">${esc(cat[lang])}</span>
         <h3>${esc(p[lang])}</h3>
         <ul>${(lang === 'ar' ? p.far : p.fen).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
